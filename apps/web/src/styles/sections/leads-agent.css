@@ -1,0 +1,272 @@
+/* Leads agent: verification checklist and the flow of viewers into verified leads. */
+
+.split--rev>:first-child {
+  grid-column: 1/span 5;
+}
+
+.split--rev>:last-child {
+  grid-column: 6/span 7;
+}
+
+.flow-panel {
+  min-height: 520px;
+}
+
+.flow {
+  position: absolute;
+  inset: 0;
+}
+
+.flow__lines {
+  position: absolute;
+  inset: 40px 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 80px);
+}
+
+.flow__lines path {
+  fill: none;
+  stroke: url(#fl);
+  stroke-width: 1.4;
+  opacity: .6;
+  stroke-dasharray: 4 6;
+  animation: dash 2.8s linear infinite;
+}
+
+.flow__in {
+  position: absolute;
+  left: 24px;
+  top: 40px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.src,
+.out {
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  min-width: 150px;
+  position: relative;
+  z-index: 2;
+}
+
+.src b,
+.out b {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.src span,
+.out span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.flow__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  z-index: 2;
+  box-shadow: 0 0 0 10px rgba(99, 102, 241, .06), 0 20px 60px -10px rgba(99, 102, 241, .35);
+}
+
+.flow__core .logo-mark {
+  width: 46px;
+  height: 46px;
+}
+
+.flow__core .mark-hole {
+  fill: #fff;
+}
+
+.flow__core span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.spin-soft {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.flow__out {
+  position: absolute;
+  z-index: 3;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.out {
+  border-color: rgba(14, 154, 94, .35);
+}
+
+.out b {
+  color: var(--ok);
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dots i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: -3.5px 0 0 -3.5px;
+  z-index: 1;
+}
+
+.lead-card .person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lead-card .person b {
+  display: block;
+  font-size: 15px;
+}
+
+.lead-card .person small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.lead-card .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.checks li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--ink);
+  opacity: .35;
+  transition: opacity .4s;
+}
+
+.checks li.on {
+  opacity: 1;
+}
+
+.tick {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  flex: none;
+  position: relative;
+  transition: background-color .3s, border-color .3s;
+}
+
+.checks li.on .tick {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.checks li.on .tick::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1023px) {
+  .split--rev {
+    grid-template-columns: 1fr;
+  }
+  .split--rev>* {
+    grid-column: 1/-1!important;
+  }
+  .split--rev>:last-child {
+    order: -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .flow-panel {
+    min-height: 440px;
+  }
+  .flow__lines {
+    display: none;
+  }
+  .flow__in {
+    left: 16px;
+    top: 16px;
+    bottom: auto;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .src {
+    padding: 8px 12px;
+    min-width: 0;
+  }
+  .src b {
+    font-size: 18px;
+  }
+  .flow__core {
+    left: auto;
+    right: 24px;
+    top: 48px;
+    transform: none;
+    width: 96px;
+    height: 96px;
+  }
+  .flow__out {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+}

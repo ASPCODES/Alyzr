@@ -1,4 +1,5 @@
 import { LogoMark } from "@alyzr/ui/brand";
+import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { bookCallHref } from "@/data/navigation";
 import { calendarRows, inboxRows } from "@/data/hero";
 import { HeroStage } from "./hero-stage";
@@ -25,9 +26,7 @@ export function Hero() {
         <div className="btn-row e4">
           <a className="btn btn--primary" href={bookCallHref}>
             Get your free Growth Snapshot
-            <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-              <path d="M1 6h8M5 2.5 8.5 6 5 9.5" />
-            </svg>
+            <ArrowIcon />
           </a>
           <a className="btn btn--secondary" href="#pricing">
             See pricing
