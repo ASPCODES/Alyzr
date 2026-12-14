@@ -1,0 +1,260 @@
+/* Before / after: nine manual steps against three with Alyzr. */
+
+.ba {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.ba__side {
+  padding: 28px;
+}
+
+.ba__side--before {
+  background: var(--bg-2);
+}
+
+.ba__side--after {
+  border-color: rgba(99, 102, 241, .35);
+  box-shadow: 0 40px 90px -50px rgba(99, 102, 241, .5);
+}
+
+.ba__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ba__count {
+  color: var(--muted);
+}
+
+.ba__count b {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.ba__side--after .ba__count b {
+  color: var(--indigo-2);
+}
+
+.ba__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.ba__list li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px dashed var(--line-2);
+  font-size: 15px;
+}
+
+.ba__n {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.ba__side--before .ba__t {
+  position: relative;
+  color: var(--muted);
+  width: fit-content;
+}
+
+.ba__side--before .ba__t::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 1.5px;
+  background: #d9480f;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: strike 9s var(--ease) infinite;
+  animation-delay: calc(var(--i) * .35s);
+}
+
+.ba__hire {
+  font-size: 11px;
+  color: #b3410e;
+  background: rgba(217, 72, 15, .08);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.ba__bridge {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.ba__bridge::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--amber), var(--indigo));
+}
+
+.ba__bridge .logo-mark {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  background: var(--bg);
+  padding: 6px;
+  border-radius: 12px;
+  box-sizing: content-box;
+  border: 1px solid var(--line-2);
+  animation: float 4s ease-in-out infinite;
+}
+
+.ba__list--after li {
+  grid-template-columns: 28px 1fr;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.ba__list--after small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.ba__check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--indigo);
+  position: relative;
+  animation: pop 3s var(--ease) infinite;
+  animation-delay: calc(var(--i) * .3s);
+}
+
+.ba__list--after li:nth-child(2) .ba__check {
+  background: var(--amber);
+}
+
+.ba__check::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ba__gets {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  display: grid;
+  gap: 10px;
+}
+
+.ba__gets li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px 12px;
+  font-size: 14px;
+  align-items: baseline;
+}
+
+.ba__gets b {
+  grid-row: span 2;
+  font-weight: 600;
+}
+
+.ba__gets .was {
+  color: var(--dim);
+  text-decoration: line-through;
+  text-decoration-color: #d9480f;
+}
+
+.ba__gets .now {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 1023px) {
+  .ba {
+    grid-template-columns: 1fr;
+  }
+  .ba__bridge {
+    height: 64px;
+  }
+  .ba__bridge::before {
+    left: 50%;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: 1.5px;
+    height: auto;
+    background: linear-gradient(180deg, var(--amber), var(--indigo));
+  }
+}
+
+@media (max-width: 639px) {
+  .ba__side {
+    padding: 20px;
+  }
+  .ba__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ba__gets li {
+    grid-template-columns: 1fr;
+  }
+  .ba__gets b {
+    grid-row: auto;
+  }
+}
+
+@keyframes strike {
+  0%,
+  8% {
+    transform: scaleX(0);
+  }
+  16%,
+  80% {
+    transform: scaleX(1);
+  }
+  92%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.18);
+  }
+  16% {
+    transform: scale(1);
+  }
+}

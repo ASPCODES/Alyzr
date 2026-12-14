@@ -1,9 +1,17 @@
 /*
   Alyzr web styles.
-  1. Shared design system (tokens, reset, buttons, surfaces, brand) from @alyzr/ui.
-  2. Section styles in src/styles/sections, imported below in page order as each section is built.
+  1. Shared design system from @alyzr/ui: tokens, reset, buttons, surfaces, brand.
+  2. Product mock pieces shared by several sections.
+  3. One file per page section, in page order.
 */
 @import "@alyzr/ui/styles/globals.css";
+@import "../styles/shared.css";
+
+@import "../styles/sections/nav.css";
+@import "../styles/sections/hero.css";
+@import "../styles/sections/marquee.css";
+@import "../styles/sections/compare.css";
+@import "../styles/sections/team.css";
 
 /* Let Tailwind see classes used inside the shared UI package. */
 @source "../../../../packages/ui/src";

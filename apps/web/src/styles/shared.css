@@ -1,0 +1,129 @@
+/* Product mock pieces used by more than one section (lead text, inbox list, reel art, steps). */
+
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -.04em;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.55;
+  color: #3d3c47;
+  max-width: 42ch;
+  margin: 24px 0 32px;
+}
+
+.reel-bg {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 176, 32, .95), transparent 40%), radial-gradient(circle at 75% 70%, rgba(99, 102, 241, .95), transparent 45%), #18121f;
+  animation: drift 6s ease-in-out infinite alternate;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps p {
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.inbox {
+  list-style: none;
+  margin: 0;
+  padding: 10px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.inbox li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.inbox b {
+  display: block;
+  font-size: 13px;
+}
+
+.inbox small {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.inbox em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ok);
+  background: rgba(14, 154, 94, .1);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.inbox li.on {
+  border-color: rgba(99, 102, 241, .45);
+  background: rgba(99, 102, 241, .06);
+  animation: rowpulse 4s var(--ease) infinite;
+}
+
+.nav__logo {
+  gap: 10px;
+}
+
+.nav__logo .logo-mark {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(6%, -5%) rotate(8deg) scale(1.08);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rowpulse {
+  0%,
+  100% {
+    background: rgba(99, 102, 241, .04);
+  }
+  50% {
+    background: rgba(99, 102, 241, .12);
+  }
+}

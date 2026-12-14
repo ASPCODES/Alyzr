@@ -1,0 +1,274 @@
+/* Growth team: chat request card and the "sharper every week" list. */
+
+.team__head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.team__head h2 {
+  grid-column: 1/span 7;
+  font-size: clamp(34px, 3vw + 12px, 60px);
+  letter-spacing: -.045em;
+  line-height: 1.02;
+}
+
+.team__head .sub {
+  grid-column: 8/span 5;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.team__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.team__card {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+.team__card h3 {
+  font-size: 28px;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.team__card>p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 17px;
+  max-width: 48ch;
+}
+
+.chat,
+.learns {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.chat {
+  display: grid;
+  gap: 12px;
+  background: none;
+}
+
+.chat__row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  opacity: 0;
+  animation: say 8s var(--ease) infinite;
+}
+
+.chat__row .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 10px;
+  border-radius: 50%;
+}
+
+.chat__row .logo-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.chat__row--bot {
+  animation-delay: 1.2s;
+}
+
+.bubble {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  width: fit-content;
+}
+
+.bubble--bot {
+  background: rgba(99, 102, 241, .08);
+  border-color: rgba(99, 102, 241, .25);
+}
+
+.chat__task {
+  margin-left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: fit-content;
+  opacity: 0;
+  animation: say 8s var(--ease) infinite;
+  animation-delay: 2.2s;
+}
+
+.chat__task b {
+  font-size: 14px;
+}
+
+.chip {
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 176, 32, .18);
+  color: var(--amber-ink);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.approve {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  animation: press 8s var(--ease) infinite;
+  animation-delay: 2.2s;
+}
+
+.learns {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.learns li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+  align-items: start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  animation: learn 6s var(--ease) infinite;
+  animation-delay: calc(var(--i) * .8s);
+}
+
+.learns b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.learns small {
+  display: block;
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+.plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--amber);
+  position: relative;
+}
+
+.plus--i {
+  background: var(--indigo);
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.team__foot {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 32px;
+  font-size: 16px;
+}
+
+@media (max-width: 1023px) {
+  .team__head {
+    grid-template-columns: 1fr;
+  }
+  .team__head h2,
+  .team__head .sub {
+    grid-column: 1/-1;
+  }
+  .team__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .team__card {
+    padding: 24px;
+  }
+  .chat__task {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__row,
+  .chat__task {
+    opacity: 1;
+  }
+}
+
+@keyframes say {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  6%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes learn {
+  0%,
+  4% {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  10%,
+  22% {
+    border-color: rgba(99, 102, 241, .4);
+    box-shadow: 0 10px 30px -18px rgba(99, 102, 241, .6);
+  }
+  32%,
+  100% {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+}
