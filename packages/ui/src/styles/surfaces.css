@@ -1,4 +1,71 @@
-/* Sections, headings, panels and cards shared by every page section. */
+/* Building blocks shared by every section: section, heading, panel, card, spotlight, tags and pills. */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 20, 26, .05);
+  color: var(--ink);
+}
+
+.tag--indigo {
+  background: rgba(99, 102, 241, .12);
+  color: var(--indigo-2);
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f3f2ff, #e9e8f7);
+  color: #3b3d9e;
+  border: 1px solid var(--line-2);
+}
+
+.pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .3s, color .3s;
+}
+
+.pill--wait {
+  background: rgba(20, 20, 26, .05);
+  color: var(--muted);
+}
+
+.pill--wait::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  vertical-align: -1px;
+  animation: spin .8s linear infinite;
+}
+
+.pill--ok {
+  background: rgba(14, 154, 94, .10);
+  color: var(--ok);
+}
+
+.pill--ok::before {
+  content: "✓ ";
+}
+
 .section {
   position: relative;
   padding: var(--padt) 0 var(--padb);
@@ -6,17 +73,21 @@
   display: flex;
   align-items: flex-start;
 }
+
 .section--alt {
   background: var(--bg-2);
   border-block: 1px solid var(--line);
 }
+
 .section-head {
   max-width: 1040px;
   margin-bottom: 40px;
 }
+
 .section-head h2 {
   font-size: var(--t-h2);
 }
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -26,10 +97,12 @@
   color: var(--muted);
   margin-bottom: 20px;
 }
+
 .pip {
   width: 10px;
   height: 10px;
 }
+
 .sub {
   color: var(--muted);
   font-size: 17px;
@@ -37,32 +110,27 @@
   max-width: 52ch;
 }
 
-/* two-column layouts */
 .split {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
   align-items: stretch;
 }
-.split > :first-child {
-  grid-column: 1 / span 7;
+
+.split>:first-child {
+  grid-column: 1/span 7;
 }
-.split > :last-child {
-  grid-column: 8 / span 5;
+
+.split>:last-child {
+  grid-column: 8/span 5;
 }
-.split--rev > :first-child {
-  grid-column: 1 / span 5;
-}
-.split--rev > :last-child {
-  grid-column: 6 / span 7;
-}
+
 .stack {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* panels and cards */
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -70,32 +138,56 @@
   position: relative;
   overflow: hidden;
 }
+
 .card {
   padding: 24px;
-  transition:
-    transform 0.25s var(--ease),
-    border-color 0.25s;
+  transition: transform .25s var(--ease), border-color .25s;
 }
+
 .card:hover {
   transform: translateY(-2px);
   border-color: var(--line-2);
 }
 
-/* cursor spotlight on panels (position set by useSpotlight) */
 .spot::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.07), transparent 60%);
+  transition: opacity .3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, .07), transparent 60%);
 }
+
 .spot:hover::before {
   opacity: 1;
 }
 
-/* small pill label with the logo, used above headings */
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.num {
+  color: var(--dim);
+  padding-top: 2px;
+}
+
+@media (max-width: 1023px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .split>* {
+    grid-column: 1/-1!important;
+  }
+  .section {
+    min-height: auto;
+  }
+}
+
 .pill-label {
   display: inline-flex;
   align-items: center;
@@ -109,19 +201,7 @@
   margin-bottom: 20px;
 }
 
-@media (max-width: 1023px) {
-  .split,
-  .split--rev {
-    grid-template-columns: 1fr;
-  }
-  .split > *,
-  .split--rev > * {
-    grid-column: 1 / -1 !important;
-  }
-  .split--rev > :last-child {
-    order: -1;
-  }
-  .section {
-    min-height: auto;
-  }
+.pill-label .logo-mark {
+  width: 18px;
+  height: 18px;
 }

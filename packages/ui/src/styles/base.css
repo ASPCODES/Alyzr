@@ -1,16 +1,20 @@
-/* Reset and typography. Replaces Tailwind's preflight, which is not loaded. */
+/* Reset and typography. Stands in for Tailwind preflight, which is not loaded. */
+
 * {
   box-sizing: border-box;
 }
+
 html,
 body {
   margin: 0;
 }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav);
   -webkit-text-size-adjust: 100%;
 }
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -20,65 +24,72 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+
 img,
 svg {
   display: block;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 h1,
 h2,
 h3 {
   margin: 0;
   font-weight: 500;
-  letter-spacing: -0.035em;
+  letter-spacing: -.035em;
   line-height: 1.04;
 }
+
 h3 {
   font-size: var(--t-h3);
-  letter-spacing: -0.01em;
+  letter-spacing: -.01em;
   line-height: 1.3;
   font-weight: 600;
 }
+
 p {
   margin: 0;
 }
 
-/* text helpers */
 .mono {
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0;
 }
+
 .dim {
   color: var(--dim);
 }
+
 .muted {
   color: var(--muted);
 }
+
 .c-amber {
   color: var(--amber-ink);
 }
+
 .c-indigo {
   color: var(--indigo-2);
 }
 
-/* page width */
 .wrap {
   width: 100%;
-  max-width: calc(1280px + 2 * var(--gut));
+  max-width: calc(1280px + 2*var(--gut));
   margin: 0 auto;
   padding: 0 var(--gut);
 }
 
-/* accessibility */
 :focus-visible {
   outline: 2px solid var(--indigo);
   outline-offset: 3px;
   border-radius: 4px;
 }
+
 .skip-link {
   position: absolute;
   left: var(--gut);
@@ -90,9 +101,22 @@ p {
   font-weight: 600;
   z-index: 30;
 }
+
 .skip-link:focus {
   top: 14px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms!important;
+    animation-iteration-count: 1!important;
+    transition-duration: .001ms!important;
+    scroll-behavior: auto!important;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -103,15 +127,4 @@ p {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
 }
