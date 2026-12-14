@@ -1,0 +1,30 @@
+/* Logo mark and wordmark ("Aly" + signature z + "r"). */
+.logo-mark {
+  width: 26px;
+  height: 26px;
+}
+.mark-hole {
+  fill: #fff;
+}
+.pill-label .logo-mark {
+  width: 18px;
+  height: 18px;
+}
+.wm {
+  font-family: var(--font-wordmark), var(--font);
+  font-weight: 600;
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+}
+.wm-z {
+  width: 0.5em;
+  height: 0.545em;
+  margin: 0 0.025em 0 0.04em;
+  align-self: baseline;
+  transform: translateY(0.012em);
+  overflow: visible;
+}

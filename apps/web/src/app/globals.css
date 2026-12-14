@@ -1,0 +1,9 @@
+/*
+  Alyzr web styles.
+  1. Shared design system (tokens, reset, buttons, surfaces, brand) from @alyzr/ui.
+  2. Section styles in src/styles/sections, imported below in page order as each section is built.
+*/
+@import "@alyzr/ui/styles/globals.css";
+
+/* Let Tailwind see classes used inside the shared UI package. */
+@source "../../../../packages/ui/src";

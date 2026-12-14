@@ -1,0 +1,16 @@
+{
+  "name": "@alyzr/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./next": "./next.js",
+    "./react-library": "./react-library.js"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "16.2.3",
+    "typescript-eslint": "^8"
+  }
+}

@@ -1,0 +1,127 @@
+/* Sections, headings, panels and cards shared by every page section. */
+.section {
+  position: relative;
+  padding: var(--padt) 0 var(--padb);
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+}
+.section--alt {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+.section-head {
+  max-width: 1040px;
+  margin-bottom: 40px;
+}
+.section-head h2 {
+  font-size: var(--t-h2);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.pip {
+  width: 10px;
+  height: 10px;
+}
+.sub {
+  color: var(--muted);
+  font-size: 17px;
+  margin-top: 16px;
+  max-width: 52ch;
+}
+
+/* two-column layouts */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.split > :first-child {
+  grid-column: 1 / span 7;
+}
+.split > :last-child {
+  grid-column: 8 / span 5;
+}
+.split--rev > :first-child {
+  grid-column: 1 / span 5;
+}
+.split--rev > :last-child {
+  grid-column: 6 / span 7;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* panels and cards */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+.card {
+  padding: 24px;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-2);
+}
+
+/* cursor spotlight on panels (position set by useSpotlight) */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(99, 102, 241, 0.07), transparent 60%);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+/* small pill label with the logo, used above headings */
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1023px) {
+  .split,
+  .split--rev {
+    grid-template-columns: 1fr;
+  }
+  .split > *,
+  .split--rev > * {
+    grid-column: 1 / -1 !important;
+  }
+  .split--rev > :last-child {
+    order: -1;
+  }
+  .section {
+    min-height: auto;
+  }
+}

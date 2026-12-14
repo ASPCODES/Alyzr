@@ -1,0 +1,43 @@
+/*
+  Shared Tailwind + design-system setup for every Alyzr app.
+  Tailwind's preflight is intentionally not loaded: base.css is the reset,
+  so the design renders exactly as specified.
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./buttons.css";
+@import "./surfaces.css";
+@import "./brand.css";
+
+/* Tailwind theme mapped to Alyzr tokens (for utilities and shadcn components). */
+@theme inline {
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-muted: var(--bg-2);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line-2);
+  --color-ring: var(--indigo);
+  --color-primary: var(--amber);
+  --color-primary-foreground: var(--action-ink);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--ink);
+  --color-accent: var(--indigo);
+  --color-accent-foreground: #fff;
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-amber: var(--amber);
+  --color-indigo: var(--indigo);
+  --color-ok: var(--ok);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --ease-alyzr: var(--ease);
+}

@@ -1,0 +1,60 @@
+/*
+  Alyzr design tokens.
+  Amber = content agent, indigo = leads agent, white overlap = the customer.
+  Font families come from next/font variables set on <html> by each app.
+*/
+:root {
+  --bg: #fbfbf9;
+  --bg-2: #f4f3ef;
+  --surface: #ffffff;
+  --surface-2: #f6f5f2;
+  --ink: #14141a;
+  --muted: #5d5c69;
+  --dim: #76758a;
+  --line: rgba(20, 20, 26, 0.08);
+  --line-2: rgba(20, 20, 26, 0.14);
+  --amber: #ffb020;
+  --amber-ink: #b26a00;
+  --indigo: #6366f1;
+  --indigo-2: #5356e4;
+  --ok: #0e9a5e;
+  --action: #ffb020;
+  --action-ink: #15110a;
+
+  --font: var(--font-manrope), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-wordmark: var(--font-outfit), "Outfit";
+
+  --nav: 72px;
+  --gut: 80px;
+  --padt: 112px;
+  --padb: 72px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-btn: 10px;
+
+  --t-h1: clamp(40px, 4.2vw + 12px, 72px);
+  --t-h2: clamp(30px, 2.2vw + 14px, 48px);
+  --t-h3: 18px;
+  --t-lead: clamp(17px, 0.4vw + 14px, 20px);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gut: 40px;
+    --padt: 96px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gut: 20px;
+    --nav: 60px;
+    --padt: 80px;
+    --padb: 56px;
+  }
+}
