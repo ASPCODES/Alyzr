@@ -1,0 +1,9 @@
+{
+  "extends": "@alyzr/typescript-config/react-library.json",
+  "compilerOptions": {
+    "paths": {
+      "@alyzr/ui/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}
