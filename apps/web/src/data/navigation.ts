@@ -8,3 +8,15 @@ export const navLinks = [
 ] as const;
 
 export const bookCallHref = "#book";
+
+/** Placeholder inbox until the real address is decided. */
+export const contactEmail = "hello@alyzr.example";
+export const growthCallMailto = `mailto:${contactEmail}?subject=Growth%20call`;
+
+/** Footer links, in order. */
+export const footerLinks = [
+  { href: growthCallMailto, label: "Book a call" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "Questions" },
+  { href: `mailto:${contactEmail}`, label: "Email us" },
+] as const;

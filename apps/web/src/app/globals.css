@@ -17,6 +17,9 @@
 @import "../styles/sections/leads-agent.css";
 @import "../styles/sections/loop.css";
 @import "../styles/sections/steps.css";
+@import "../styles/sections/pricing.css";
+@import "../styles/sections/faq.css";
+@import "../styles/sections/closing.css";
 
 /* Let Tailwind see classes used inside the shared UI package. */
 @source "../../../../packages/ui/src";

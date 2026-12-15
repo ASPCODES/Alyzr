@@ -1,0 +1,337 @@
+/* Questions founders ask: sticky heading on the left, an accordion on the right, on a dotted texture. */
+
+.faq-sec {
+  background:
+    radial-gradient(rgba(20, 20, 26, .09) 1px, transparent 1.2px) 0 0/22px 22px,
+    var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- left column ---------- */
+
+.faq-side {
+  grid-column: 1/span 4;
+  position: sticky;
+  top: calc(var(--nav) + 40px);
+}
+
+.faq-side__kicker {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 18px;
+}
+
+.faq-side__kicker::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 2.5px;
+  background: var(--amber);
+  box-shadow: 4px 4px 0 var(--indigo);
+  vertical-align: 1px;
+}
+
+.faq-side h2 {
+  font-size: clamp(40px, 3.6vw + 12px, 68px);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1;
+  max-width: 9ch;
+}
+
+.faq-side .sub {
+  margin-top: 18px;
+}
+
+.faq-side__cta {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+}
+
+.faq-side__cta span {
+  display: grid;
+  line-height: 1.3;
+}
+
+.faq-side__cta b {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.faq-side__cta small {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.faq-side__cta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(20, 20, 26, .28);
+  box-shadow: 0 16px 32px -22px rgba(20, 20, 26, .4);
+}
+
+.faq-side__cta:hover .m-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- accordion ---------- */
+
+.faq {
+  grid-column: 6/span 7;
+}
+
+.faq__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.faq__all {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.faq__all:hover {
+  border-color: rgba(20, 20, 26, .3);
+}
+
+.faq__all:focus-visible,
+.qa__q:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.qa {
+  position: relative;
+  border-top: 1px solid var(--line-2);
+}
+
+.qa:last-child {
+  border-bottom: 1px solid var(--line-2);
+}
+
+/* Accent edge that grows down the left side of an open question. Alternates amber and indigo. */
+.qa::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 22px;
+  bottom: 22px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--amber);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .45s var(--ease);
+}
+
+.qa:nth-child(odd)::before {
+  background: var(--indigo);
+}
+
+.qa.is-open::before {
+  transform: scaleY(1);
+}
+
+.qa__h {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.qa__q {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px 1fr 36px;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.qa__n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  transition: color .25s;
+}
+
+.qa__text {
+  font-size: clamp(18px, .5vw + 15px, 22px);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.25;
+  transition: transform .35s var(--ease);
+}
+
+.qa__q:hover .qa__text {
+  transform: translateX(4px);
+}
+
+.qa__q:hover .qa__n,
+.qa.is-open .qa__n {
+  color: var(--amber-ink);
+}
+
+.qa:nth-child(odd) .qa__q:hover .qa__n,
+.qa:nth-child(odd).is-open .qa__n {
+  color: var(--indigo-2);
+}
+
+/* Plus that turns into a close mark, inside a rounded square that fills when open. */
+.qa__icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  transition: background-color .3s, border-color .3s;
+}
+
+.qa__icon::before,
+.qa__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 1.6px;
+  margin: -0.8px 0 0 -7px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: background-color .3s, transform .45s var(--ease);
+}
+
+.qa__icon::after {
+  transform: rotate(90deg);
+}
+
+.qa__q:hover .qa__icon {
+  border-color: rgba(20, 20, 26, .3);
+}
+
+.qa.is-open .qa__icon {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.qa.is-open .qa__icon::before,
+.qa.is-open .qa__icon::after {
+  background: #fff;
+}
+
+.qa.is-open .qa__icon::before {
+  transform: rotate(45deg);
+}
+
+.qa.is-open .qa__icon::after {
+  transform: rotate(135deg);
+}
+
+/* Answer slides open: grid rows animate from 0fr to 1fr. */
+.qa__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+}
+
+.qa.is-open .qa__a {
+  grid-template-rows: 1fr;
+}
+
+.qa__a>div {
+  overflow: hidden;
+}
+
+.qa__a p {
+  padding: 0 48px 28px 46px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .3s, transform .45s var(--ease);
+}
+
+.qa.is-open .qa__a p {
+  opacity: 1;
+  transform: none;
+  transition-delay: .08s;
+}
+
+@media (max-width: 1023px) {
+  .faq-side,
+  .faq {
+    grid-column: 1/-1;
+  }
+  .faq-side {
+    position: static;
+    margin-bottom: 24px;
+  }
+  .faq-side h2 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .qa__q {
+    grid-template-columns: 26px 1fr 32px;
+    gap: 10px;
+    padding: 22px 0;
+  }
+  .qa__icon {
+    width: 32px;
+    height: 32px;
+  }
+  .qa__a p {
+    padding: 0 0 22px 36px;
+  }
+  .qa::before {
+    left: -12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa__a,
+  .qa__a p,
+  .qa__icon,
+  .qa__icon::before,
+  .qa__icon::after,
+  .qa::before,
+  .qa__text {
+    transition: none;
+  }
+}

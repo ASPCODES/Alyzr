@@ -1,0 +1,782 @@
+/*
+  Pricing: three plan cards, the 30-day pilot, the custom-plan bar and three short answers.
+  Type follows a light, tightly tracked display style: thin prices, mono labels.
+*/
+
+.pricing {
+  --pr-display: -0.055em;
+  background:
+    linear-gradient(var(--bg), rgba(251, 251, 249, 0) 220px),
+    radial-gradient(rgba(20, 20, 26, .07) 1px, transparent 1.2px) 0 0/22px 22px,
+    var(--bg);
+}
+
+/* ---------- head ---------- */
+
+.pricing__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+
+.pricing__head h2 {
+  font-size: clamp(40px, 4vw + 12px, 76px);
+  font-weight: 400;
+  letter-spacing: var(--pr-display);
+  line-height: 1;
+}
+
+.pricing__head .sub {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.pricing__terms {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pricing__terms li {
+  padding: 5px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+/* ---------- plan cards ---------- */
+
+/* Cards share row tracks (subgrid), so names, prices, lists and buttons line up across all three. */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 20px;
+  align-items: stretch;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1024px) {
+    .plans .plan {
+      display: grid;
+      grid-row: span 8;
+      grid-template-rows: subgrid;
+    }
+    .plan__desc {
+      min-height: 0;
+    }
+  }
+}
+
+.plan {
+  --acc: var(--amber);
+  --acc-ink: var(--amber-ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+
+.plan--leads {
+  --acc: var(--indigo);
+  --acc-ink: var(--indigo-2);
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 20, 26, .22);
+  box-shadow: 0 28px 56px -34px rgba(20, 20, 26, .4);
+}
+
+/* Growth: dark card in the middle, like the console windows elsewhere on the page. */
+.plan--featured {
+  --acc: var(--amber);
+  --acc-ink: var(--amber);
+  background:
+    radial-gradient(420px 220px at 100% 0%, rgba(99, 102, 241, .32), transparent 70%),
+    radial-gradient(360px 200px at 0% 100%, rgba(255, 176, 32, .16), transparent 70%),
+    #14141a;
+  border-color: #14141a;
+  color: #f4f3ef;
+  box-shadow: 0 36px 70px -36px rgba(83, 86, 228, .55);
+}
+
+.plan--featured:hover {
+  border-color: #14141a;
+  box-shadow: 0 40px 80px -34px rgba(83, 86, 228, .65);
+}
+
+.plan--featured.spot::before {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 176, 32, .10), transparent 60%);
+}
+
+.plan__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.glyph {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  overflow: visible;
+}
+
+.glyph rect {
+  transition: transform .45s var(--ease);
+}
+
+.plan:hover .glyph__a {
+  transform: translate(-1.5px, -1.5px);
+}
+
+.plan:hover .glyph__i {
+  transform: translate(1.5px, 1.5px);
+}
+
+.plan__kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.plan--featured .plan__kicker {
+  color: rgba(244, 243, 239, .6);
+}
+
+.plan__badge {
+  margin-left: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--action-ink);
+}
+
+.plan__name {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.plan__desc {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.5;
+  min-height: 3em;
+}
+
+.plan--featured .plan__desc {
+  color: rgba(244, 243, 239, .72);
+}
+
+.plan__price {
+  display: flex;
+  align-items: baseline;
+  margin: 28px 0 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan__cur {
+  align-self: flex-start;
+  margin: 6px 2px 0 0;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.plan__amount {
+  font-size: clamp(52px, 3.2vw + 16px, 68px);
+  font-weight: 300;
+  letter-spacing: -.06em;
+  line-height: .9;
+}
+
+.plan__per {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--dim);
+}
+
+.plan--featured .plan__cur,
+.plan--featured .plan__per {
+  color: rgba(244, 243, 239, .55);
+}
+
+.plan__best {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+
+.plan--featured .plan__best {
+  background: rgba(255, 255, 255, .07);
+}
+
+.plan__label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--acc-ink);
+}
+
+.plan__list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.plan__list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+/* Small rounded squares, like the mark, instead of generic check marks. */
+.plan__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .5em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2.5px;
+  background: var(--acc);
+}
+
+.plan--featured .plan__list li:nth-child(even)::before {
+  background: var(--indigo);
+}
+
+.plan__note {
+  margin-top: auto;
+  padding-top: 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.plan__note::before {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-bottom: 14px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px);
+}
+
+.plan--featured .plan__note {
+  color: var(--amber);
+}
+
+.plan--featured .plan__note::before {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .18) 0 4px, transparent 4px 8px);
+}
+
+.plan__btn {
+  margin-top: 18px;
+  justify-content: center;
+}
+
+/* ---------- pilot ---------- */
+
+.pilot {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 48px;
+  padding: 32px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+/* A thin amber-to-indigo edge on top, the two agents meeting. */
+.pilot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--indigo));
+}
+
+.pilot__flag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 176, 32, .16);
+  color: var(--amber-ink);
+}
+
+.pilot__title {
+  margin-top: 18px;
+  font-size: clamp(28px, 1.6vw + 14px, 40px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+
+.pilot__desc {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.pilot .plan__price {
+  margin: 22px 0 18px;
+}
+
+.pilot__terms {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.pilot__terms li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.pilot__btn {
+  justify-self: start;
+}
+
+.pilot__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Segmented switch between the two pilots. */
+.seg {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.seg__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(20, 20, 26, .08), 0 4px 12px -6px rgba(20, 20, 26, .2);
+  transition: transform .4s var(--ease);
+}
+
+.pilot[data-track="leads"] .seg__thumb {
+  transform: translateX(100%);
+}
+
+.seg button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 9px;
+  transition: color .25s;
+}
+
+.seg button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.seg button:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+.seg .glyph {
+  width: 16px;
+  height: 16px;
+}
+
+.pilot__list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pilot__list li {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  animation: pilotIn .45s var(--ease) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.pilot[data-track="content"] .pilot__list li {
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+
+.pilot[data-track="leads"] .pilot__list li {
+  box-shadow: inset 3px 0 0 var(--indigo);
+}
+
+.pilot__both {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.pilot__both .plan__label {
+  --acc-ink: var(--dim);
+}
+
+.pilot__both ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pilot__both li {
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+}
+
+/* 30-day timeline across the bottom. The line fills in when the pilot scrolls into view. */
+.pilot__timeline {
+  grid-column: 1/-1;
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 22px 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+.pilot__timeline::before,
+.pilot__timeline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 36px;
+  height: 2px;
+  width: calc(100% - 8px);
+  border-radius: 2px;
+}
+
+.pilot__timeline::before {
+  background: var(--line-2);
+}
+
+.pilot__timeline::after {
+  background: linear-gradient(90deg, var(--amber), var(--indigo));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.6s var(--ease) .2s;
+}
+
+.pilot.is-in .pilot__timeline::after {
+  transform: scaleX(1);
+}
+
+.pilot__timeline li {
+  position: relative;
+  padding-top: 30px;
+  display: grid;
+  gap: 2px;
+}
+
+.pilot__timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 2px solid var(--line-2);
+  transition: border-color .4s, background-color .4s, transform .4s var(--ease);
+  transition-delay: calc(.2s + var(--i) * .4s);
+  z-index: 1;
+}
+
+.pilot.is-in .pilot__timeline li::before {
+  border-color: var(--ink);
+}
+
+.pilot__timeline li.is-start::before {
+  transform: scale(1.25);
+  transition-delay: 0s;
+}
+
+.pilot[data-track="content"] .pilot__timeline li.is-start::before {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.pilot[data-track="leads"] .pilot__timeline li.is-start::before {
+  background: var(--indigo);
+  border-color: var(--indigo);
+}
+
+.pilot__when {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.pilot__what {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+
+.pilot__timeline li.is-start .pilot__what::after {
+  content: " ←";
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--dim);
+}
+
+/* ---------- custom plan bar ---------- */
+
+.custom-plan {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 22px 24px;
+  border: 1px dashed rgba(20, 20, 26, .22);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .6);
+}
+
+.custom-plan h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.custom-plan ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.custom-plan li {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+}
+
+/* ---------- three short answers ---------- */
+
+.pricing__facts {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.fact {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+}
+
+.fact__n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.fact h3 {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.fact p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 40ch;
+}
+
+@keyframes pilotIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1023px) {
+  .pricing__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  .plans {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .plan__desc {
+    min-height: 0;
+  }
+  .pilot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pilot .plan__kicker {
+    white-space: normal;
+    line-height: 2;
+  }
+  .pricing__facts {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .custom-plan {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 639px) {
+  .plan,
+  .pilot {
+    padding: 22px;
+  }
+  .pilot__list {
+    grid-template-columns: 1fr;
+  }
+  .seg {
+    display: grid;
+    width: 100%;
+  }
+  .seg button {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+  /* Timeline runs down the left edge on phones. */
+  .pilot__timeline {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-left: 28px;
+  }
+  .pilot__timeline::before,
+  .pilot__timeline::after {
+    left: 6px;
+    top: 30px;
+    width: 2px;
+    height: calc(100% - 40px);
+  }
+  .pilot__timeline::after {
+    background: linear-gradient(180deg, var(--amber), var(--indigo));
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+  .pilot.is-in .pilot__timeline::after {
+    transform: scaleY(1);
+  }
+  .pilot__timeline li {
+    padding-top: 0;
+  }
+  .pilot__timeline li::before {
+    left: -28px;
+    top: 2px;
+  }
+  .custom-plan .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilot__timeline::after {
+    transition: none;
+  }
+  .pilot__list li {
+    animation: none;
+  }
+  .plan,
+  .glyph rect,
+  .seg__thumb {
+    transition: none;
+  }
+}
