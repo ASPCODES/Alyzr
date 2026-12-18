@@ -1,7 +1,7 @@
 import { LogoMark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { bookCallHref } from "@/data/navigation";
-import { calendarRows, inboxRows } from "@/data/hero";
+import { beforeNotes, beforeSheet, calendarRows, inboxRows } from "@/data/hero";
 import { HeroStage } from "./hero-stage";
 import { LeadRows } from "./lead-rows";
 import { ReelPreview } from "./reel-preview";
@@ -10,31 +10,41 @@ import { TrendList } from "./trend-list";
 export function Hero() {
   return (
     <section className="hero hero--stage" data-enter aria-labelledby="hero-h">
-      <div className="hero__glow" aria-hidden="true" />
-      <div className="wrap hero__center">
-        <p className="pill-label hero__label e1">
-          <LogoMark />
-          AI growth team for startups
-        </p>
-        <h1 id="hero-h" className="e2">
-          Trending <span className="c-amber">content</span> and verified <span className="c-indigo">leads</span>, done for you
-        </h1>
-        <p className="lead e3">
-          Our content agent turns what’s trending in your niche into reels and posts. Our leads agent finds buyers who
-          need your product right now. We run both, and you just approve.
-        </p>
-        <div className="btn-row e4">
-          <a className="btn btn--primary" href={bookCallHref}>
-            Get your free Growth Snapshot
-            <ArrowIcon />
-          </a>
-          <a className="btn btn--secondary" href="#pricing">
-            See pricing
-          </a>
-        </div>
-      </div>
-
-      <HeroStage left={<ContentCalendar />} center={<GrowthConsole />} right={<LeadInbox />} />
+      <HeroStage
+        intro={
+          <>
+            <p className="pill-label hero__label e1">
+              <LogoMark />
+              AI growth team for startups
+            </p>
+            <h1 id="hero-h" className="e2">
+              Trending <span className="c-amber">content</span> and verified <span className="c-indigo">leads</span>, done for you
+            </h1>
+            <p className="lead e3">
+              Our content agent turns what’s trending in your niche into reels and posts. Our leads agent finds buyers who
+              need your product right now. We run both, and you just approve.
+            </p>
+            <div className="btn-row e4">
+              <a className="btn btn--primary" href={bookCallHref}>
+                Get your free Growth Snapshot
+                <ArrowIcon />
+              </a>
+              <a className="btn btn--secondary" href="#pricing">
+                See pricing
+              </a>
+            </div>
+          </>
+        }
+        left={<ContentCalendar />}
+        center={<GrowthConsole />}
+        right={<LeadInbox />}
+        landing={
+          <h2 className="hs__title" id="hs-h">
+            Most founders do growth by hand. <span className="muted">With Alyzr, you just approve.</span>
+          </h2>
+        }
+        before={<BeforeDesk />}
+      />
     </section>
   );
 }
@@ -136,6 +146,58 @@ function GrowthConsole() {
           </div>
           <LeadRows />
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** The "Before" picture: a lead sheet full of bounces and a notes file of post ideas. */
+function BeforeDesk() {
+  return (
+    <div className="desk" aria-label="Before Alyzr: a spreadsheet of leads, many bounced, and a notes file of post ideas" role="img">
+      <div className="xl">
+        <div className="xl__bar">
+          <span>{beforeSheet.file}</span>
+          <i>File</i>
+          <i>Edit</i>
+          <i>Data</i>
+        </div>
+        <div className="xl__fx">
+          <b>fx</b>
+          {'=IF(D2="Bounced", "find new email", "")'}
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th />
+              {beforeSheet.columns.map((c) => (
+                <th key={c}>{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {beforeSheet.rows.map((row, i) => (
+              <tr key={row[0]}>
+                <td>{i + 2}</td>
+                {row.map((cell, j) => (
+                  <td key={j} className={j === 3 ? `st st--${cell === "Bounced" ? "bad" : "meh"}` : undefined}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="note">
+        <div className="note__bar">{beforeNotes.file}</div>
+        <ul>
+          {beforeNotes.lines.map((l) => (
+            <li key={l.text} className={l.done ? "done" : undefined}>
+              {l.text}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

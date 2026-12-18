@@ -47,3 +47,28 @@ export const inboxRows = [
   { initials: "SO", role: "COO", company: "Healthtech" },
   { initials: "DN", role: "Marketing lead", company: "D2C brand" },
 ];
+
+/** "Before" side of the hero landing: the lead sheet and notes a founder keeps by hand. Mock data. */
+export const beforeSheet = {
+  file: "leads_final_v3.csv",
+  columns: ["Name", "Company", "Email", "Status"],
+  rows: [
+    ["R. Kapoor", "Fintech, Series A", "r.kapoor@…", "Bounced"],
+    ["M. Alvarez", "Devtools, seed", "info@…", "No reply"],
+    ["J. Lin", "Logistics SaaS", "jlin@…", "Bounced"],
+    ["S. Okafor", "Healthtech", "contact@…", "Wrong person"],
+    ["D. Novak", "D2C brand", "d.novak@…", "No reply"],
+    ["T. Brooks", "HR tech", "tb@…", "Bounced"],
+    ["A. Rossi", "?", "", "?"],
+  ],
+} as const;
+
+export const beforeNotes = {
+  file: "post-ideas.txt",
+  lines: [
+    { text: "what is trending this week??", done: false },
+    { text: "pricing reel (film tues)", done: true },
+    { text: "find an editor", done: false },
+    { text: "buy a new lead list", done: false },
+  ],
+} as const;

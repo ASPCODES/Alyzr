@@ -84,12 +84,14 @@
 }
 
 .fm__canvas {
+  --fm-lane: 96px;
+  --fm-top: 110px;
   position: relative;
   min-width: 1100px;
 }
 
 .fm__lane {
-  height: 96px;
+  height: var(--fm-lane);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -118,7 +120,7 @@
 }
 
 .fm__lane--top {
-  height: 110px;
+  height: var(--fm-top);
 }
 
 .fm__lane:last-of-type {
@@ -206,7 +208,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 14px;
+  top: min(14px, calc((var(--fm-top) - 68px) / 2));
   height: 68px;
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -258,7 +260,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 24px;
+  top: min(24px, calc((var(--fm-top) - 50px) / 2));
   height: 50px;
   border: 1.5px dashed #d6d3cc;
   border-radius: 12px;
@@ -325,5 +327,52 @@
 @keyframes fmdraw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* .section is a flex box: keep the scroll track (and the wide chart inside it) at the section's width. */
+.fm-track {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Pinned while you scroll: today first, then run by Alyzr. Matches PIN_QUERY in swimlane-chart.tsx. */
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  /* Lanes shrink with the screen height so the whole chart fits while it is pinned. */
+  .fm__canvas {
+    --fm-lane: clamp(68px, calc((100vh - 330px) / 5), 96px);
+    --fm-top: calc(var(--fm-lane) + 14px);
+  }
+
+  .fm-pin .section-head {
+    margin-bottom: clamp(18px, 3.6vh, 40px);
+  }
+
+  .fm-pin .section-head h2 {
+    font-size: clamp(30px, 5.2vh, 48px);
+  }
+
+  .fm-sec {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .fm-track {
+    height: 200vh;
+  }
+
+  .fm-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: var(--nav);
+  }
+
+  /* Auto margins would shrink the wrap to the chart's full width; keep it at the page width. */
+  .fm-pin > .wrap {
+    width: 100%;
   }
 }
