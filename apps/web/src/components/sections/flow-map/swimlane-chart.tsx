@@ -4,12 +4,24 @@ import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react
 import { alyzrSegments, flowLanes, flowModes, topLaneLabel, type FlowMode } from "@/data/flow-map";
 import { useReducedMotion } from "@/hooks/use-media-query";
 
-/** Height of the top lane, and of every lane below it, in px. */
-const TOP = 110;
-const LANE = 96;
+/* Lane heights come from CSS (--fm-top, --fm-lane), so the chart can shrink to fit a short screen. */
 const SVG_NS = "http://www.w3.org/2000/svg";
 const ARROW_DEFS =
   '<defs><marker id="fm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="currentColor"/></marker></defs>';
+
+/** When the chart pins and its mode follows the scroll. Keep in step with flow-map.css. */
+const PIN_QUERY = "(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)";
+/** Share of the pinned scroll after which the chart switches to Alyzr. */
+const SWITCH_AT = 0.42;
+
+/** The mode the scroll position asks for, or null when the chart is not pinned. */
+function scrollMode(root: HTMLElement | null): FlowMode | null {
+  const track = root?.closest<HTMLElement>(".fm-track");
+  if (!track || !matchMedia(PIN_QUERY).matches) return null;
+  const run = track.offsetHeight - innerHeight;
+  const p = run > 0 ? -track.getBoundingClientRect().top / run : 0;
+  return p < SWITCH_AT ? "today" : "alyzr";
+}
 
 /** One drawing of the chart. `version` changes on every redraw so the nodes mount fresh and animate in. */
 type Drawing = { mode: FlowMode; animate: boolean; version: number };
@@ -37,7 +49,8 @@ export function SwimlaneChart() {
 
   // With reduced motion the chart is drawn straight away, without animation.
   const shown = drawing ?? (reduce ? { mode: "alyzr" as const, animate: false, version: 0 } : null);
-  const mode = shown?.mode ?? "alyzr";
+  // Before the first drawing the toggle shows "today", where the scroll story starts.
+  const mode = shown?.mode ?? "today";
   const redraw = (next: FlowMode, animate: boolean) =>
     setDrawing((prev) => ({ mode: next, animate, version: (prev?.version ?? 0) + 1 }));
 
@@ -48,7 +61,8 @@ export function SwimlaneChart() {
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          setDrawing((prev) => ({ mode: prev?.mode ?? "alyzr", animate: true, version: (prev?.version ?? 0) + 1 }));
+          const first = scrollMode(root) ?? "alyzr";
+          setDrawing((prev) => ({ mode: prev?.mode ?? first, animate: true, version: (prev?.version ?? 0) + 1 }));
           io.disconnect();
         }
       },
@@ -58,13 +72,38 @@ export function SwimlaneChart() {
     return () => io.disconnect();
   }, [reduce]);
 
+  // While pinned, scrolling switches the chart: today first, then run by Alyzr. A click still works in between.
+  useEffect(() => {
+    if (reduce) return;
+    let last: FlowMode | null = null;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const want = scrollMode(rootRef.current);
+      if (!want || want === last) return;
+      last = want;
+      // Before the first drawing there is nothing to switch; the observer above starts in the right mode.
+      setDrawing((prev) => (!prev || prev.mode === want ? prev : { mode: want, animate: true, version: prev.version + 1 }));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    check();
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", onScroll);
+    };
+  }, [reduce]);
+
   // Lines depend on layout, so redraw (without animation) after a resize.
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const onResize = () => {
       clearTimeout(timer);
       timer = setTimeout(
-        () => setDrawing((prev) => ({ mode: prev?.mode ?? "alyzr", animate: false, version: (prev?.version ?? 0) + 1 })),
+        // Nothing to redraw until the chart has been drawn once.
+        () => setDrawing((prev) => (prev ? { mode: prev.mode, animate: false, version: prev.version + 1 } : prev)),
         150,
       );
     };
@@ -205,7 +244,7 @@ export function SwimlaneChart() {
                   </div>
                 )}
                 {mode === "alyzr" && (
-                  <div className="fm__empty fm__note" ref={noteRef} style={{ top: `${TOP + LANE + 24}px` }}>
+                  <div className="fm__empty fm__note" ref={noteRef} style={{ top: "calc(var(--fm-top) + 1.5 * var(--fm-lane) - 24px)" }}>
                     Nothing to do here. The content agent writes, films and edits.
                   </div>
                 )}
@@ -219,7 +258,7 @@ export function SwimlaneChart() {
                     style={
                       {
                         left: `calc(${n.x}% - 64px)`,
-                        top: `${TOP + n.lane * LANE + 22}px`,
+                        top: `calc(var(--fm-top) + ${n.lane} * var(--fm-lane) + (var(--fm-lane) - 52px) / 2)`,
                         "--d": `${shown.animate ? 0.25 + i * 0.22 : 0}s`,
                       } as CSSProperties
                     }

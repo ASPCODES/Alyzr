@@ -46,3 +46,13 @@ export const videoClips = [
   { tone: "d", flex: 2 },
 ];
 export const captionBlocks = [1, 2, 1.2, 2.2, 1];
+
+/**
+ * Hook styles the cursor clicks through in the reel editor. In `line`, odd-indexed parts are highlighted.
+ * `clips` are the video clip widths for that cut.
+ */
+export const hookStyles = [
+  { label: "Contrarian", line: ["Our pricing ", "changed", ". Here is ", "why", "."], clips: [2, 3, 1.4, 2.4] },
+  { label: "Story", line: ["We almost ", "quit", " in month three. Then ", "this", "."], clips: [3, 1.4, 2.4, 2] },
+  { label: "Question", line: ["Would you ", "pay", " for this? We ", "asked", "."], clips: [1.4, 2.4, 2, 3] },
+];

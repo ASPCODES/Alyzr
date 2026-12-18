@@ -370,11 +370,6 @@
   animation: curL 7s var(--ease) infinite;
 }
 
-.cursor--r {
-  left: 300px;
-  top: 150px;
-  animation: curR 5s ease-in-out infinite;
-}
 
 @media (max-width: 1023px) {
   .win--l,
@@ -614,12 +609,95 @@
   }
 }
 
-@keyframes curR {
-  0%,
-  100% {
-    transform: none;
+
+/* Scripted cursors: the editor tries hook styles and approves the reel, the inbox sends intros. */
+.cursor--js {
+  left: 0;
+  top: 0;
+  transition: transform .85s var(--ease);
+}
+
+.cursor--js::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, .35);
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .25s, transform .25s;
+}
+
+.cursor--js.is-press::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.win__ok {
+  animation: none;
+  transition: background .3s, transform .15s;
+}
+
+.win__ok.is-done {
+  background: var(--ok);
+}
+
+.clip {
+  transition: flex-grow .7s var(--ease);
+}
+
+.editor__phone p {
+  animation: capin .5s var(--ease);
+}
+
+.hooks {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+.hk {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background .3s, border-color .3s, color .3s;
+}
+
+.hk.on {
+  background: rgba(255, 176, 32, .16);
+  border: 1px dashed rgba(178, 106, 0, .5);
+  color: var(--amber-ink);
+}
+
+.win--r .inbox em {
+  transition: background .3s, color .3s;
+}
+
+.win--r .inbox em.is-sent {
+  background: rgba(99, 102, 241, .12);
+  color: var(--indigo);
+}
+
+@media (max-width: 639px) {
+  .cursor--c {
+    display: none;
   }
-  50% {
-    transform: translate(-40px, 22px);
+}
+
+@keyframes capin {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }

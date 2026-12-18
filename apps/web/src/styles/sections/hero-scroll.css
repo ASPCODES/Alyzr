@@ -1,0 +1,311 @@
+/* Hero scroll story: the hero pins, lifts away, and the console lands in a before/after view.
+   The pinned mode (600px tall and up) matches HERO_PIN_QUERY in hero-stage.tsx. */
+
+.hs__pin {
+  position: relative;
+}
+
+.hs__intro {
+  position: relative;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.stage {
+  z-index: 2;
+}
+
+.hs__field {
+  position: absolute;
+  left: 50%;
+  top: 120px;
+  width: 100vw;
+  height: 760px;
+  margin-left: -50vw;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(0 22%, 38% 6%, 100% 0, 100% 100%, 0 100%);
+  will-change: transform;
+}
+
+.hs__field .poly {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hs__field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .18), transparent 40%);
+}
+
+.hs__land {
+  display: none;
+}
+
+/* Before: a lead sheet and a notes file. */
+.desk {
+  position: relative;
+  height: 400px;
+}
+
+.xl {
+  position: relative;
+  background: #f4f3ef;
+  border: 1px solid #cfccc4;
+  border-radius: 6px;
+  box-shadow: 0 24px 50px -30px rgba(20, 20, 26, .45);
+  overflow: hidden;
+  transform: rotate(-1.2deg);
+  font-size: 12px;
+  color: #3a3a40;
+}
+
+.xl__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 30px;
+  padding: 0 10px;
+  background: linear-gradient(#ecebe6, #dedcd5);
+  border-bottom: 1px solid #cfccc4;
+  font-size: 11.5px;
+  color: #6b6a66;
+}
+
+.xl__bar span {
+  font-weight: 700;
+  color: #3a3a40;
+  margin-right: 6px;
+}
+
+.xl__bar i {
+  font-style: normal;
+}
+
+.xl__fx {
+  padding: 5px 10px;
+  background: #fff;
+  border-bottom: 1px solid #dad8d1;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #6b6a66;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xl__fx b {
+  font-style: italic;
+  font-weight: 600;
+  margin-right: 10px;
+  color: #9a988f;
+}
+
+.xl table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.xl th,
+.xl td {
+  border: 1px solid #dad8d1;
+  padding: 7px 8px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xl th {
+  background: #e9e7e1;
+  font-weight: 600;
+  color: #6b6a66;
+  font-size: 11px;
+}
+
+.xl th:first-child,
+.xl td:first-child {
+  width: 30px;
+  text-align: center;
+  color: #9a988f;
+  background: #e9e7e1;
+  font-size: 10.5px;
+}
+
+.xl td {
+  background: #fff;
+}
+
+.xl .st--bad {
+  color: #b42318;
+  background: #fdecea;
+  font-weight: 600;
+}
+
+.xl .st--meh {
+  color: #8a6d1f;
+  background: #fbf6e6;
+}
+
+.note {
+  position: absolute;
+  right: -14px;
+  bottom: 0;
+  width: 236px;
+  padding: 0 0 12px;
+  background: #fff6c9;
+  border: 1px solid #ecd987;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px -24px rgba(20, 20, 26, .5);
+  transform: rotate(2.5deg);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #5c4a12;
+}
+
+.note__bar {
+  padding: 7px 12px;
+  border-bottom: 1px dashed #e0c96b;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.note ul {
+  margin: 0;
+  padding: 8px 12px 0 28px;
+  display: grid;
+  gap: 6px;
+}
+
+.note li.done {
+  text-decoration: line-through;
+  opacity: .55;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hero--stage {
+    padding: 0;
+    min-height: 0;
+    overflow: clip;
+  }
+
+  .hs {
+    height: 240vh;
+  }
+
+  .hs__pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    /* Sized by the screen height, so a 720px laptop sees the same picture as a 1080px monitor. */
+    padding-top: calc(var(--nav) + clamp(24px, 18vh - 84px, 160px));
+  }
+
+  .hs__pin .hero__label {
+    margin-bottom: clamp(12px, 2.6vh, 22px);
+  }
+
+  .hs__pin h1 {
+    font-size: clamp(34px, 6vh, 56px);
+    text-wrap: balance;
+  }
+
+  .hs__pin .lead {
+    max-width: 680px;
+    font-size: clamp(14.5px, 2.2vh, 16px);
+    margin: clamp(10px, 2vh, 18px) auto clamp(16px, 3.2vh, 28px);
+  }
+
+  .hs__pin .stage {
+    height: calc(540px * var(--u, 1));
+    margin-top: clamp(20px, 4.4vh, 64px);
+  }
+
+  .stage__fit {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 540px;
+    transform: scale(var(--u, 1));
+    transform-origin: 50% 0;
+  }
+
+  .sw__c,
+  .sw {
+    will-change: transform, opacity;
+  }
+
+  .sw__c {
+    transform-origin: 0 0;
+  }
+
+  .hs__land {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding-top: calc(var(--nav) + 44px);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .hs__pin[data-landed="true"] .hs__land {
+    pointer-events: auto;
+  }
+
+  .hs__title {
+    margin: 0;
+    max-width: 24ch;
+    font-size: clamp(36px, 3vw + 4px, 52px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -.05em;
+  }
+
+  .hs__cols {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 48px;
+    margin-top: 32px;
+    align-items: start;
+  }
+
+  .hs__cap {
+    display: grid;
+    gap: 4px;
+    min-height: 76px;
+    margin: 0 0 18px;
+    max-width: 46ch;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hs__cap b {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+
+  .hs__cap .hs__after {
+    color: var(--indigo);
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1024px) {
+  .hs__cap {
+    min-height: 0;
+  }
+  .hs__cap span {
+    display: none;
+  }
+  .desk {
+    height: 320px;
+  }
+}
