@@ -245,7 +245,7 @@ export function SwimlaneChart() {
                 )}
                 {mode === "alyzr" && (
                   <div className="fm__empty fm__note" ref={noteRef} style={{ top: "calc(var(--fm-top) + 1.5 * var(--fm-lane) - 24px)" }}>
-                    Nothing to do here. The content agent writes, films and edits.
+                    Nothing to do here. The Social agent drafts, edits and schedules.
                   </div>
                 )}
                 {nodes.map((n, i) => (

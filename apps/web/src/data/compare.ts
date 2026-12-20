@@ -13,12 +13,12 @@ export const beforeSteps = [
 
 export const afterSteps = [
   { text: "Tell us your niche and your buyer", by: "One call" },
-  { text: "Approve reels built on hooks already working in your niche", by: "Content agent" },
+  { text: "Approve posts and reels written from your weekly voice note", by: "Social agent" },
   { text: "Get verified leads from the people who watched them", by: "Leads agent" },
 ];
 
 export const afterGains = [
-  { label: "Content ideas", was: "guesswork", now: "trending hooks in your niche" },
+  { label: "Content ideas", was: "guesswork", now: "your weekly voice note" },
   { label: "Leads", was: "bought lists", now: "people who watched you" },
   { label: "Checked", was: "after the bounce", now: "before anything is sent" },
 ];

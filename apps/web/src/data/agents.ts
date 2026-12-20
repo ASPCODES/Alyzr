@@ -1,35 +1,22 @@
-/* Copy and mock data for the two agent sections (content and leads). */
+/* Copy and mock data for the two agent sections (social and leads). */
 
 export type AgentStep = { title: string; text: string };
 
-/* ---------- Content agent ---------- */
+/* ---------- Social agent ---------- */
 
-export const clipPlatforms = ["Reels", "TikTok", "Shorts", "LinkedIn", "X"];
-
-/** Hues for the clip wall's abstract thumbnails, picked by tile index. */
-export const clipHues = [38, 232, 330, 160, 20, 250, 200, 280];
-
-export const CLIP_TILE_COUNT = 12;
-
-export const breakdownSpecs = [
-  { term: "Hook", detail: "A contrarian claim in the first two seconds" },
-  { term: "Format", detail: "Talking head, three cuts, bold captions" },
-  { term: "Length", detail: "0:23, loop at the end" },
-];
-
-/** Scripts typed out in the breakdown card, one line per beat. */
-export const reelScripts = [
-  "0:00  “Most startups hire SDRs too early.”\n0:03  Cut to your dashboard, leads arriving\n0:09  “Here is what we did instead.”",
-  "0:00  “Our biggest customer left us.”\n0:02  Founder to camera, one take\n0:08  “It was the best thing that happened.”",
-];
-
-export const contentSteps: AgentStep[] = [
+export const socialSteps: AgentStep[] = [
   {
-    title: "Finds what spreads",
-    text: "Watches TikTok, Reels, Shorts, LinkedIn and X for posts that beat their account’s usual reach.",
+    title: "Learns your voice",
+    text: "We capture your story, tone, goals and audience into a Founder Profile, including topics you never want to touch. Every draft sounds like you, not like generic AI.",
   },
-  { title: "Rewrites it for you", text: "Keeps the hook pattern, swaps in your product, your story and your voice." },
-  { title: "Ships the finished reel", text: "Edited, captioned and sized for each platform, ready for your approval." },
+  {
+    title: "Turns your week into content",
+    text: "Your weekly voice note becomes post ideas, then platform-specific content: X threads, LinkedIn stories and carousels, Instagram reels and captions. It also spots trending topics so you join conversations at the right time.",
+  },
+  {
+    title: "Grows your reach",
+    text: "It drafts thoughtful comments on posts by founders, investors and customers you want to reach, suggests replies to your comments and DMs, and reports monthly on reach, followers, inbound DMs and what worked.",
+  },
 ];
 
 /* ---------- Leads agent ---------- */

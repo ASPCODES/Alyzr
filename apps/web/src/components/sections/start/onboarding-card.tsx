@@ -12,12 +12,17 @@ const ROWS = onboardingAccounts.length;
 const label: Record<RowState, string> = { waiting: "Waiting", connecting: "Connecting", done: "Connected" };
 const rowClass: Record<RowState, string> = { waiting: "", connecting: " is-connecting", done: " is-done" };
 
-/** Timings, in ms: first start, connecting, pause between rows, pause before starting over, done flash. */
-const T = { start: 600, connect: 900, next: 350, restart: 2800, flash: 600 };
+/** Rows that end connected; the next one stays "Connecting" (Instagram and LinkedIn done, X in progress). */
+const DONE = 2;
+
+/** Timings, in ms: first start, connecting, pause between rows, done flash. */
+const T = { start: 600, connect: 900, next: 350, flash: 600 };
+
+const finalRows: RowState[] = onboardingAccounts.map((_, k) => (k < DONE ? "done" : k === DONE ? "connecting" : "waiting"));
 
 type Progress = { rows: RowState[]; connected: number | null; flash: number | null };
 
-/** Accounts connect one after another, then the list resets and runs again. */
+/** Accounts connect one after another, then the card holds at "2 of 3" with X still connecting. */
 export function OnboardingCard() {
   const reduce = useReducedMotion();
   const [progress, setProgress] = useState<Progress>({
@@ -39,6 +44,10 @@ export function OnboardingCard() {
     let i = 0, phase = 0;
     const step = () => {
       if (i === 0 && phase === 0) setProgress({ rows: Array(ROWS).fill("waiting"), connected: 0, flash: null });
+      if (i === DONE) {
+        setProgress((p) => ({ ...p, rows: finalRows }));
+        return;
+      }
       if (i < ROWS) {
         const row = i;
         if (phase === 0) {
@@ -52,16 +61,13 @@ export function OnboardingCard() {
         phase = 0;
         return later(step, T.next);
       }
-      i = 0;
-      phase = 0;
-      later(step, T.restart);
     };
     later(step, T.start);
     return () => timers.forEach(clearTimeout);
   }, [reduce]);
 
-  const rows = reduce ? Array<RowState>(ROWS).fill("done") : progress.rows;
-  const connected = reduce ? ROWS : progress.connected;
+  const rows = reduce ? finalRows : progress.rows;
+  const connected = reduce ? DONE : progress.connected;
 
   return (
     <div className="onb" aria-hidden="true">

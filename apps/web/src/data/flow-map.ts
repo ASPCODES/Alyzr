@@ -10,7 +10,7 @@ export const topLaneLabel: Record<FlowMode, string> = { today: "Your tools", aly
 
 /** The steps Alyzr runs on its own, shown as one bar across the top lane. [title, detail] */
 export const alyzrSegments: [string, string][] = [
-  ["Trend scan", "What is working now"],
+  ["Voice note", "Your 5-minute update"],
   ["Script", "In your voice"],
   ["Edit", "Cut and captioned"],
   ["Publish", "When buyers are online"],

@@ -10,7 +10,7 @@ const INDIGO = "#6366F1";
 const ARROW_DEFS =
   '<defs><marker id="ag-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#b5b1a7"/></marker></defs>';
 
-/** Edges leaving steps 1, 2 and 6 belong to the content agent; the rest to the leads agent. */
+/** Edges leaving steps 1, 2 and 6 belong to the Social agent; the rest to the leads agent. */
 const edgeColor = (i: number) => (i < 2 || i === 5 ? AMBER : INDIGO);
 
 type Edge = { hot: SVGPathElement; len: number; color: string };
@@ -210,7 +210,7 @@ export function LoopBoard() {
   return (
     <div className="ag panel">
       <div className="ag__top">
-        <p className="ag__title">Content brings attention; the leads agent turns it into booked meetings</p>
+        <p className="ag__title">Social Growth brings attention; the Leads agent turns it into booked meetings</p>
         <p className="ag__state">
           <span className="ag__pulse" />
           <span>Running</span> · <b data-ag-week ref={weekRef}>Week 1</b>

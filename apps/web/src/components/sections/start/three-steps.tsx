@@ -5,7 +5,7 @@ import { bookCallHref } from "@/data/navigation";
 import { peekInsights, peekMenu } from "@/data/start";
 import { OnboardingCard } from "./onboarding-card";
 
-/** Small window showing what Alyzr learns about the niche during setup. */
+/** Small window showing the Founder Profile Alyzr builds during setup. */
 function SetupPeek() {
   return (
     <div className="peek" aria-hidden="true">
@@ -22,7 +22,7 @@ function SetupPeek() {
       </div>
       <div className="peek__main">
         <p className="peek__title">
-          Niche · B2B SaaS <span>38 accounts tracked</span>
+          Founder Profile <span>From your voice notes</span>
         </p>
         <svg className="peek__chart" viewBox="0 0 300 120" preserveAspectRatio="none">
           <path className="grid" d="M0 30H300M0 60H300M0 90H300" />
@@ -65,7 +65,7 @@ export function ThreeSteps() {
             <span className="stepx__n stepx__n--i">2</span>
             <h3>Alyzr sets up your team</h3>
             <p>
-              The content agent studies what is working in your niche. The leads agent learns exactly who your buyer is.
+              The Social agent learns your voice, your topics and your audience. The leads agent learns exactly who your buyer is.
             </p>
             <SetupPeek />
           </Spotlight>

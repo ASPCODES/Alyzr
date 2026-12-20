@@ -1,6 +1,6 @@
 import { LoopBoard } from "./loop-board";
 
-/** How the content agent and the leads agent feed each other, week after week. */
+/** How the Social agent and the leads agent feed each other, week after week. */
 export function TwoAgentLoop() {
   return (
     <section className="section ag-sec" id="loop" aria-labelledby="loop-h">

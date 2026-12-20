@@ -1,10 +1,9 @@
 import { LogoMark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
-import { customPlan, plans, pricingFacts, pricingTerms } from "@/data/pricing";
-import { PilotBanner } from "./pilot-banner";
+import { addOns, assurances, customPlan, planHelp, plans, pricingFacts, pricingTerms } from "@/data/pricing";
 import { PlanCard } from "./plan-card";
 
-/** Three monthly plans, the 30-day pilot, a custom-plan bar and three short answers. */
+/** Three monthly plans, reassurance points and a call link, add-ons, a custom-plan bar and three short answers. */
 export function Pricing() {
   return (
     <section className="section pricing" id="pricing" aria-labelledby="pricing-h">
@@ -37,7 +36,27 @@ export function Pricing() {
           ))}
         </div>
 
-        <PilotBanner />
+        <ul className="pricing__terms plans__assure" aria-label="What every plan includes">
+          {assurances.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+
+        <p className="plans__help">
+          {planHelp.text} <a href={planHelp.link.href}>{planHelp.link.label}</a>
+        </p>
+
+        <div className="addons" aria-labelledby="addons-h">
+          <h3 id="addons-h">Add-ons</h3>
+          <ul>
+            {addOns.map((a) => (
+              <li key={a.name}>
+                <span>{a.name}</span>
+                <b>{a.price}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="custom-plan">
           <h3>{customPlan.title}</h3>

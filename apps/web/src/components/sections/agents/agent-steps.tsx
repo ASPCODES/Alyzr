@@ -17,7 +17,7 @@ export function AgentSteps({ steps }: { steps: AgentStep[] }) {
   );
 }
 
-/** Small coloured square before "Agent 01 · Content". */
+/** Small coloured square before "Agent 01 · Social". */
 export function AgentPip({ color }: { color: string }) {
   return (
     <svg className="pip" viewBox="0 0 10 10" aria-hidden="true">
