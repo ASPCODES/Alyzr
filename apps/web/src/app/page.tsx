@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { ContentAgent } from "@/components/sections/agents/content-agent";
 import { LeadsAgent } from "@/components/sections/agents/leads-agent";
+import { SocialAgent } from "@/components/sections/agents/social-agent";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { Faq } from "@/components/sections/faq/faq";
 import { FlowMap } from "@/components/sections/flow-map/flow-map";
@@ -22,7 +22,7 @@ export default function HomePage() {
         <BeforeAfter />
         <GrowthTeam />
         <FlowMap />
-        <ContentAgent />
+        <SocialAgent />
         <LeadsAgent />
         <TwoAgentLoop />
         <ThreeSteps />

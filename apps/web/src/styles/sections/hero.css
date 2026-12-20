@@ -801,3 +801,10 @@
     box-shadow: 0 0 0 6px rgba(255, 176, 32, 0);
   }
 }
+
+/* Headline: two lines on desktop ("We build your audience" / "and find your buyers."); free wrapping on phones. */
+@media (min-width: 640px) {
+  .hero h1 .hero__line {
+    display: block;
+  }
+}

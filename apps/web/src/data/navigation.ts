@@ -1,6 +1,6 @@
 /** Header links, in order. Each href points at a section id on the home page. */
 export const navLinks = [
-  { href: "#content", label: "Content" },
+  { href: "#social", label: "Social" },
   { href: "#leads", label: "Leads" },
   { href: "#start", label: "Process" },
   { href: "#pricing", label: "Pricing" },

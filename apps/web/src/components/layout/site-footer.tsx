@@ -12,7 +12,7 @@ export function SiteFooter() {
         <div className="close-band">
           <LiquidHeading id="close-h">Content that turns into customers.</LiquidHeading>
           <p className="sub">
-            Book a 30-minute call. We will show you what is trending in your niche today, and who is already watching it.
+            Book a 30-minute call. We will look at your audience and your buyers, and show you how both agents would work for you.
           </p>
           <a className="btn btn--primary btn--xl" href={growthCallMailto}>
             Book a growth call

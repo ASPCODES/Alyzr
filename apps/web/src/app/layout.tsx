@@ -35,11 +35,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Alyzr: AI Growth team for startups",
   description:
-    "Two AI agents for founders: one turns what is trending in your niche into reels, the other finds verified buyers among the people watching them.",
+    "Two AI agents for founders: one builds your audience on Instagram, LinkedIn and X, the other finds verified buyers and books meetings.",
   openGraph: {
     title: "Alyzr: AI growth team for startups",
     description:
-      "A content agent that makes reels from what is trending, and a leads agent that turns viewers into verified customers.",
+      "A Social agent that builds your founder brand on X, LinkedIn and Instagram, and a Leads agent that finds verified buyers and books meetings.",
     type: "website",
     images: ["/brand/icon.png"],
   },

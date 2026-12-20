@@ -3,11 +3,11 @@
 export const faqs = [
   {
     q: "Is Alyzr software or a service?",
-    a: "Alyzr is a software company that works like a service firm: an AI-native service company. Our two agents do the work, our team checks it, and you get finished reels and verified leads, not another tool to learn.",
+    a: "Alyzr is a software company that works like a service firm: an AI-native service company. Our two agents do the work, our team checks it, and you get finished posts, reels and verified leads, not another tool to learn.",
   },
   {
     q: "Do you copy other people’s videos?",
-    a: "No. The content agent studies why a post works, its hook, pacing and format, and writes a new reel about your product.",
+    a: "No. The Social agent studies why a post works, its hook, pacing and format, and writes new content about your product in your voice.",
   },
   {
     q: "How are leads verified?",
@@ -19,10 +19,10 @@ export const faqs = [
   },
   {
     q: "How much of my time does it take?",
-    a: "About 30 minutes a week, approving work before it goes out. The agents and our team do the rest.",
+    a: "About 30 minutes a week on Social or Leads, and 30 to 45 minutes on Growth, approving work before it goes out. The agents and our team do the rest.",
   },
   {
     q: "Is there a contract or a setup fee?",
-    a: "No. Plans are billed monthly, with no setup fee and no long contract. New clients can start with a one-time 30-day pilot.",
+    a: "No. Plans are billed monthly with no setup fee and no long contract. Cancel anytime.",
   },
 ];

@@ -18,11 +18,17 @@ export function Hero() {
               AI growth team for startups
             </p>
             <h1 id="hero-h" className="e2">
-              Trending <span className="c-amber">content</span> and verified <span className="c-indigo">leads</span>, done for you
+              <span className="hero__line">
+                We build your <span className="c-amber">audience</span>
+              </span>{" "}
+              <span className="hero__line">
+                and find your <span className="c-indigo">buyers</span>.
+              </span>
             </h1>
             <p className="lead e3">
-              Our content agent turns what’s trending in your niche into reels and posts. Our leads agent finds buyers who
-              need your product right now. We run both, and you just approve.
+              Our Social Growth agent writes your posts, threads and reels, joins the right conversations and tracks who
+              reaches out. Our Leads agent finds verified buyers, sends outreach and books meetings. AI does the work, our
+              team checks it, and you just approve.
             </p>
             <div className="btn-row e4">
               <a className="btn btn--primary" href={bookCallHref}>
@@ -133,7 +139,7 @@ function GrowthConsole() {
       <div className="app__body">
         <div className="pane pane--trends">
           <div className="pane__head">
-            <span className="tag tag--amber">Content agent</span>
+            <span className="tag tag--amber">Social agent</span>
             <span className="mono dim">Trending · B2B SaaS</span>
           </div>
           <TrendList />

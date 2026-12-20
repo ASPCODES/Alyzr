@@ -6,7 +6,7 @@ import type { Agent } from "@/data/pricing";
  */
 export function AgentGlyph({ agent }: { agent: Agent }) {
   const amberOn = agent !== "leads";
-  const indigoOn = agent !== "content";
+  const indigoOn = agent !== "social";
   return (
     <svg className={`glyph glyph--${agent}`} viewBox="0 0 24 24" aria-hidden="true">
       <rect
