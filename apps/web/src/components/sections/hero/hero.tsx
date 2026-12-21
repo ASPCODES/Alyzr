@@ -2,6 +2,7 @@ import { LogoMark } from "@alyzr/ui/brand";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 import { bookCallHref } from "@/data/navigation";
 import { beforeNotes, beforeSheet, calendarRows, inboxRows } from "@/data/hero";
+import { HeroPlatforms } from "./hero-platforms";
 import { HeroStage } from "./hero-stage";
 import { LeadRows } from "./lead-rows";
 import { ReelPreview } from "./reel-preview";
@@ -25,10 +26,10 @@ export function Hero() {
                 and find your <span className="c-indigo">buyers</span>.
               </span>
             </h1>
-            <p className="lead e3">
-              Our Social Growth agent writes your posts, threads and reels, joins the right conversations and tracks who
-              reaches out. Our Leads agent finds verified buyers, sends outreach and books meetings. AI does the work, our
-              team checks it, and you just approve.
+            <HeroPlatforms className="e3" />
+            <p className="lead hero__sub e3">
+              AI agents that write your posts, join the right conversations, find verified buyers and book meetings.
+              Checked by our team, approved by you.
             </p>
             <div className="btn-row e4">
               <a className="btn btn--primary" href={bookCallHref}>

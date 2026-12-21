@@ -808,3 +808,46 @@
     display: block;
   }
 }
+
+/* Platform logos above the sub-headline: one colour, evenly spaced. */
+.hero__platforms {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.hero__platforms li {
+  display: flex;
+}
+
+.hero__platforms svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Sub-headline: two balanced lines on desktop. */
+.hero--stage .hero__sub {
+  max-width: 600px;
+  margin-top: 16px;
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .hero__platforms {
+    gap: 24px;
+    margin-top: 20px;
+  }
+  .hero__platforms svg {
+    width: 22px;
+    height: 22px;
+  }
+  .hero--stage .hero__sub {
+    max-width: 34ch;
+  }
+}
