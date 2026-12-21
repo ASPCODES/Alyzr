@@ -221,6 +221,20 @@
     margin: clamp(10px, 2vh, 18px) auto clamp(16px, 3.2vh, 28px);
   }
 
+  .hs__pin .hero__platforms {
+    margin-top: clamp(12px, 2.4vh, 24px);
+  }
+
+  .hs__pin .hero__platforms svg {
+    width: clamp(20px, 2.8vh, 24px);
+    height: clamp(20px, 2.8vh, 24px);
+  }
+
+  .hs__pin .hero__sub {
+    max-width: 600px;
+    margin-top: clamp(8px, 1.6vh, 16px);
+  }
+
   .hs__pin .stage {
     height: calc(540px * var(--u, 1));
     margin-top: clamp(20px, 4.4vh, 64px);
